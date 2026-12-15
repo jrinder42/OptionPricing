@@ -29,16 +29,16 @@ class European():
 			#simulations = 50000
 			disc_factor = np.exp(-self.r * self.T)
 			payoffs = []
-			for i in xrange(simulations):
-				S_t = self.S * np.exp((self.r - 0.5 * self.sigma**2) * self.T + self.sigma * np.sqrt(self.T) * gauss(0,1.0))
+			for i in range(simulations):
+				S_t = self.S * np.exp((self.b - 0.5 * self.sigma**2) * self.T + self.sigma * np.sqrt(self.T) * gauss(0,1.0))
 				payoffs.append(max(0.0, S_t - self.X))
 			return disc_factor * (sum(payoffs) / float(simulations))
 		elif option.lower() == "put":
 			#simulations = 50000
 			disc_factor = np.exp(-self.r * self.T)
 			payoffs = []
-			for i in xrange(simulations):
-				S_t = self.S * np.exp((self.r - 0.5 * self.sigma**2) * self.T + self.sigma * np.sqrt(self.T) * gauss(0,1.0))
+			for i in range(simulations):
+				S_t = self.S * np.exp((self.b - 0.5 * self.sigma**2) * self.T + self.sigma * np.sqrt(self.T) * gauss(0,1.0))
 				payoffs.append(max(0.0,self.X - S_t))
 			return disc_factor * (sum(payoffs) / float(simulations))
 		raise ValueError("Incorrect Parameters Entered")
@@ -102,10 +102,10 @@ if __name__ == "__main__":
 
 	EU = European(S=120, X=100, r=0.05, sigma=0.36, T=2)
 
-	print "Monte Carlo European:   " + str(EU.MonteCarlo("Call"))
-	print "Black Scholes European: " + str(EU.BlackScholes("Call"))
-	print "Binomial Tree European: " + str(EU.CRR("Call", 40))
+	print("Monte Carlo European:   " + str(EU.MonteCarlo("Call")))
+	print("Black Scholes European: " + str(EU.BlackScholes("Call")))
+	print("Binomial Tree European: " + str(EU.CRR("Call", 40)))
 
 
 	E = European(S=100, X=90, r=0.05, sigma=0.36, T=2)
-	print "Black Scholes European: " + str(E.BlackScholes("Call"))
+	print("Black Scholes European: " + str(E.BlackScholes("Call")))

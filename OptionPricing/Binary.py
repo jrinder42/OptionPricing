@@ -13,7 +13,7 @@ class Binary:
         self.d = d
 
     def BlackScholes(self, option, type):
-        d1 = ((self.S/self.X) + (self.r-self.d + (self.sigma**2)/2)) / (self.sigma*np.sqrt(self.T))
+        d1 = (np.log(self.S/self.X) + (self.r-self.d + (self.sigma**2)/2)*self.T) / (self.sigma*np.sqrt(self.T))
         d2 = d1 - self.sigma*np.sqrt(self.T)
 
         # Cash or Nothing
